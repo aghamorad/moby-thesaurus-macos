@@ -19,9 +19,13 @@ for c in python3 curl git xmllint xsltproc plutil ditto zip shasum; do
 done
 mkdir -p "$BUILD" "$DIST"
 if [[ ! -s "$SOURCE" ]]; then
-  echo 'Downloading Moby Thesaurus II data from Project Gutenberg...'
+  echo 'Downloading Moby Thesaurus II data...'
+  # Gutenberg rate-limits and intermittently returns 503; fall back to the
+  # Internet Archive copy of the same public-domain eBook #3202.
   curl --fail --location --retry 3 --show-error --silent \
-    'https://www.gutenberg.org/files/3202/files/mthesaur.txt' --output "$SOURCE.tmp"
+    'https://www.gutenberg.org/files/3202/files/mthesaur.txt' --output "$SOURCE.tmp" \
+  || curl --fail --location --retry 3 --show-error --silent \
+    'https://archive.org/download/mobythesauruslis03202gut/mthesaur.txt' --output "$SOURCE.tmp"
   test -s "$SOURCE.tmp"
   mv "$SOURCE.tmp" "$SOURCE"
 fi

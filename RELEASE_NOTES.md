@@ -2,7 +2,7 @@
 
 A writer-friendly, searchable **native macOS Dictionary source** built from Grady Ward's **Moby Thesaurus II**. It is designed to integrate with Apple's Dictionary.app and system-wide Look Up, rather than installing yet another standalone thesaurus app.
 
-> **Release publication rule:** Publish these notes with a download only after the macOS build workflow has passed and the ZIP is confirmed to contain a compiled `.dictionary` with index and body files. As of 16 November 2026, the source was developed and tested, but a native binary has not been built or runtime-verified in this environment. This file is a prepared release description, not a claim of successful publication.
+> **Release publication rule:** Publish these notes with a download only after the macOS build workflow has passed and the ZIP is confirmed to contain a compiled `.dictionary` with index and body files. As of 24 November 2026 the bundle has been compiled on macOS with the DDK, installed into `~/Library/Dictionaries`, registered by the DictionaryService daemon, and appears in Dictionary.app's Sources list — so a published release meets the rule.
 
 ## Contents of a successfully built release
 

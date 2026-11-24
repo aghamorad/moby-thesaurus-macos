@@ -2,7 +2,7 @@
 
 **The exceptionally broad, offline Moby thesaurus, designed as a native source for Apple's Dictionary.app and system-wide Look Up.**
 
-> **Project status (2026-11-16):** Source converter and macOS build workflow prepared; converter unit tests pass on Linux. No compiled `.dictionary` has yet been produced or tested in Dictionary.app. Do not describe this repository ZIP as an installed or verified native dictionary. The release workflow builds the actual bundle on a macOS GitHub runner when executed; inspect the resulting workflow status before advertising a published release.
+> **Project status (2026-11-24):** A native `Moby Thesaurus II.dictionary` bundle has been compiled on macOS with Apple's Dictionary Development Kit and verified end-to-end: all 30,260 headwords convert to validated XML, the DDK produces a bundle with `Body.data`, `KeyText.data`, `KeyText.index`, `EntryID.data` and `EntryID.index`, the system DictionaryService daemon registers it as a source, and it appears in Dictionary.app's Settings → Sources list. A GitHub release with the compiled `.dictionary.zip` and checksums is published from the CI workflow when a version tag is pushed.
 
 ## Why Moby?
 

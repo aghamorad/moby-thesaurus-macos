@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 
 EXPECTED_COUNT = 30260
 LETTER_GROUP_THRESHOLD = 60
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 XML_HEADER = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<d:dictionary xmlns="http://www.w3.org/1999/xhtml" '
@@ -331,8 +331,8 @@ def convert(
 
             f.write(''.join(cluster_chunks))
             f.write(
-                '<p class="note">Moby Thesaurus II · broad related terms, '
-                'not all interchangeable synonyms.</p>'
+                '<p class="note">Morad\'s Thesaurus · based on Moby Thesaurus II '
+                '(public domain, Grady Ward) · broad related terms, not all synonyms.</p>'
             )
             f.write('</d:entry>\n')
         f.write(XML_FOOTER)
@@ -340,11 +340,12 @@ def convert(
     meta = {
         'CFBundleDevelopmentRegion': 'English',
         'CFBundleIdentifier': 'org.moby-thesaurus.macos',
-        'CFBundleName': 'Moby Thesaurus II',
+        'CFBundleName': "Morad's Thesaurus",
+        'CFBundleDisplayName': "Morad's Thesaurus",
         'CFBundleShortVersionString': version,
         'DCSDictionaryCopyright': (
-            'Moby Thesaurus II data: public domain, grant by Grady Ward (2001). '
-            'Compiled by Morad.'
+            "Morad's Thesaurus — based on Moby Thesaurus II (public domain, "
+            'grant by Grady Ward, 2001). Compiled by Morad.'
         ),
         'DCSDictionaryManufacturerName': 'Morad (data by Grady Ward, public domain)',
         'DCSDictionaryUseSystemAppearance': True,

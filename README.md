@@ -1,8 +1,8 @@
-# Moby Thesaurus II for macOS Dictionary
+# Morad's Thesaurus (based on Moby Thesaurus II) for macOS Dictionary
 
 **The exceptionally broad, offline Moby thesaurus, designed as a native source for Apple's Dictionary.app and system-wide Look Up.**
 
-> **Project status (v1.1.0):** A native `Moby Thesaurus II.dictionary` bundle has been compiled on macOS with Apple's Dictionary Development Kit and verified end-to-end: all 30,260 source records merge cleanly into 30,259 headword entries (merging duplicate `cackle` into labeled sense groups), **1.64M+** related terms are clickable `x-dictionary:r:` cross-references, homograph pairs cross-link (`lady` ↔ `Lady`), long entries group alphabetically, internal duplicates and self-references are removed, and Light + Dark Mode CSS renders cleanly in Dictionary.app.
+> **Project status (v1.2.0):** Compiled as **`Morad's Thesaurus.dictionary`** (based on Grady Ward's public-domain Moby Thesaurus II) and verified end-to-end on macOS: all 30,260 source records merge cleanly into 30,259 headword entries (merging duplicate `cackle` into labeled sense groups), **1.64M+** related terms are clickable `x-dictionary:r:` cross-references, homograph pairs cross-link (`lady` ↔ `Lady`), long entries group alphabetically, internal duplicates and self-references are removed, and Light + Dark Mode CSS renders cleanly in Dictionary.app.
 
 ## Why Moby?
 
@@ -10,12 +10,12 @@ Moby Thesaurus II, compiled by Grady Ward, has **30,260 headwords** and **over 2
 
 ## Install a compiled GitHub release (when one has actually been built)
 
-1. In **Releases**, download **`Moby Thesaurus II.dictionary.zip`** and **`SHA256SUMS.txt`**.
+1. In **Releases**, download **`Morad's Thesaurus.dictionary.zip`** and **`SHA256SUMS.txt`**.
 2. Optionally verify SHA-256: `shasum -a 256 -c SHA256SUMS.txt` in the directory holding the ZIP.
-3. Double-click the ZIP. It should extract **`Moby Thesaurus II.dictionary`**, a macOS *bundle* (Finder normally shows it as one icon).
+3. Double-click the ZIP. It should extract **`Morad's Thesaurus.dictionary`**, a macOS *bundle* (Finder normally shows it as one icon).
 4. Open **Dictionary.app → File → Open Dictionaries Folder**, or in Finder use **Go to Folder**: `~/Library/Dictionaries`.
 5. Move the *entire* `.dictionary` bundle into that folder. Quit and reopen Dictionary.
-6. **Dictionary → Settings**, tick **Moby Thesaurus II** and drag it upward to choose source order.
+6. **Dictionary → Settings**, tick **Morad's Thesaurus** and drag it upward to choose source order.
 7. Test *melancholy*, *disquiet* or *frill*. Then select a word elsewhere and right-click **Look Up** or use the configured trackpad gesture.
 
 If the source does not appear, make sure the file is an actual compiled bundle containing `Body.data` and `KeyText.index`, not an XML source folder. macOS may need a relaunch of Dictionary or a logout/login to reindex sources. Only change security settings if you understand the implications; the project does not require bypassing Gatekeeper.

@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-NAME="Moby Thesaurus II"
+NAME="Morad's Thesaurus"
 BUILD="$ROOT/build"
 SOURCE="$BUILD/mthesaur.txt"
 XML_DIR="$BUILD/source"
@@ -29,7 +29,7 @@ if [[ ! -s "$SOURCE" ]]; then
   test -s "$SOURCE.tmp"
   mv "$SOURCE.tmp" "$SOURCE"
 fi
-python3 "$ROOT/scripts/convert.py" "$SOURCE" --output "$XML_DIR" --version "${VERSION:-1.1.0}"
+python3 "$ROOT/scripts/convert.py" "$SOURCE" --output "$XML_DIR" --version "${VERSION:-1.2.0}"
 xmllint --noout "$XML_DIR/Moby.xml"
 plutil -lint "$XML_DIR/Moby.plist"
 if [[ ! -x "$DDK/bin/build_dict.sh" ]]; then

@@ -2,7 +2,7 @@
 
 **The exceptionally broad, offline Moby thesaurus, designed as a native source for Apple's Dictionary.app and system-wide Look Up.**
 
-> **Project status (2026-11-24):** A native `Moby Thesaurus II.dictionary` bundle has been compiled on macOS with Apple's Dictionary Development Kit and verified end-to-end: all 30,260 headwords convert to validated XML, the DDK produces a bundle with `Body.data`, `KeyText.data`, `KeyText.index`, `EntryID.data` and `EntryID.index`, the system DictionaryService daemon registers it as a source, and it appears in Dictionary.app's Settings → Sources list. A GitHub release with the compiled `.dictionary.zip` and checksums is published from the CI workflow when a version tag is pushed.
+> **Project status (v1.1.0):** A native `Moby Thesaurus II.dictionary` bundle has been compiled on macOS with Apple's Dictionary Development Kit and verified end-to-end: all 30,260 source records merge cleanly into 30,259 headword entries (merging duplicate `cackle` into labeled sense groups), **1.64M+** related terms are clickable `x-dictionary:r:` cross-references, homograph pairs cross-link (`lady` ↔ `Lady`), long entries group alphabetically, internal duplicates and self-references are removed, and Light + Dark Mode CSS renders cleanly in Dictionary.app.
 
 ## Why Moby?
 
@@ -41,10 +41,11 @@ If the source does not appear, make sure the file is an actual compiled bundle c
 ## Reproducibility and technical design
 
 - Original flat-file Moby source (not redistributed): https://www.gutenberg.org/files/3202/files/mthesaur.txt
-- Each nonempty record is split at commas; first field is the searchable **headword**, remaining fields are its alphabetically ordered related terms.
-- One `d:entry` and `d:index` per Moby headword. Associated terms are displayed but are **not separately indexed**; indexing all 2.5m associations as headwords would produce misleading matches and make the bundle vastly larger.
+- Each nonempty record is split at commas; first field is the searchable **headword**, remaining fields are its deduplicated, case-insensitively sorted related terms (self-references removed).
+- Exact-case duplicate headwords (`cackle`) are merged into one `d:entry` with labeled groups (`Group 1`, `Group 2`). Case-distinct homograph pairs (64 pairs such as `lady` / `Lady`) stay separate with clickable `Also see:` cross-links.
+- Related terms that are themselves Moby headwords (1,643,360 / 2,519,608, **65.2%**) link directly via `x-dictionary:r:` so clicking any linked term jumps to its entry. Entries with more than 60 terms are grouped alphabetically with A–Z pill badges.
 - XML properly escapes ampersands, quotes, angle brackets; generated IDs are stable row numbers; XML is validated by Python and `xmllint`.
-- Strictly requires the documented **30,260** headwords; a partial download fails rather than silently creating an incomplete dictionary.
+- Strictly requires the documented **30,260** source records; a partial download fails rather than silently creating an incomplete dictionary.
 - `source-statistics.json` is generated during build and reports actual headword/association counts, maximum entry size, and duplicates.
 - Uses DDK `-v 10.11` output layout, where '10.11' is the DDK dictionary compatibility version, *not* a promise to run on all modern macOS releases.
 - CI workflow `.github/workflows/build.yml` runs on a **macOS GitHub runner**, checks output bundle and SHA-256, publishes a GitHub release **only after successfully building** on a version tag such as `v1.0.0`.

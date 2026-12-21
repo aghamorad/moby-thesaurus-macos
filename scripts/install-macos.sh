@@ -11,10 +11,10 @@ for artifact in Body.data KeyText.index EntryID.index; do
   }
 done
 DEST="$HOME/Library/Dictionaries/Moby Thesaurus II.dictionary"
-mkdir -p "$(dirname "$DEST")"
+mkdir -p "$(dirname "$DEST")" "$HOME/.Trash"
 if [[ -e "$DEST" ]]; then
-  BACKUP="$DEST.backup.$(date +%Y%m%d-%H%M%S)"
-  echo "Backing up existing bundle to $BACKUP"
+  BACKUP="$HOME/.Trash/Moby Thesaurus II.dictionary.$(date +%Y%m%d-%H%M%S)"
+  echo "Moving existing bundle to Trash: $BACKUP"
   mv "$DEST" "$BACKUP"
 fi
 ditto "$BUNDLE" "$DEST"

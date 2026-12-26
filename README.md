@@ -68,3 +68,7 @@ If the source does not appear, make sure the file is an actual compiled bundle c
 **Moby Thesaurus II data:** Grady Ward, public-domain grant dated January 2001. Project Gutenberg #3202 (https://www.gutenberg.org/ebooks/3202). This project does not include Project Gutenberg's rewrapped eBook and fetches the original `mthesaur.txt`. Copyright status varies by jurisdiction.
 
 **Code and project documentation:** MIT (see `LICENSE`). **Compiler:** Apple's Dictionary Development Kit, separately licensed; downloaded at build time, not vendored. Apple and macOS are trademarks of Apple Inc. This project is unaffiliated with Apple, Grady Ward and Power Thesaurus.
+
+### Private QA installer safety
+
+The installer validates the reviewed bundle, stages and checks its contents, then atomically exchanges it with an existing dictionary. The prior bundle remains recoverable at the printed `~/Library/Dictionaries/.dictionary-backups/…` path. It refuses symbolic links and an unexpected bundle identifier. A legacy Moby Thesaurus II dictionary is not moved automatically; use Dictionary Settings to disable the older source if both appear.

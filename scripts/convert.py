@@ -185,6 +185,29 @@ def render_cluster(
     return ''.join(parts), linked
 
 
+class _EntryCountTarget:
+    """Parse through the footer without building a second copy of the lexicon."""
+    ENTRY = '{http://www.apple.com/DTDs/DictionaryService-1.0.rng}entry'
+
+    def __init__(self):
+        self.count = 0
+
+    def start(self, tag, attrib):
+        if tag == self.ENTRY:
+            self.count += 1
+
+    def close(self):
+        return self.count
+
+
+def count_xml_entries(path: Path) -> int:
+    parser = ET.XMLParser(target=_EntryCountTarget())
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(256 * 1024), b''):
+            parser.feed(chunk)
+    return parser.close()
+
+
 def convert(
     source: Path,
     out_dir: Path,
@@ -194,11 +217,14 @@ def convert(
 ):
     out_dir.mkdir(parents=True, exist_ok=True)
     source_bytes = source.read_bytes()
+    byte_count = len(source_bytes)
     # Moby's distributed dataset is ASCII; Latin-1 is a lossless fallback.
     try:
         txt = source_bytes.decode('utf-8-sig')
     except UnicodeDecodeError:
         txt = source_bytes.decode('latin-1')
+
+    del source_bytes  # The decoded snapshot is now the sole input owner.
 
     source_records = 0
     internal_dups_removed = 0
@@ -212,7 +238,7 @@ def convert(
             continue
         raw = record.split(',')
         head = clean(raw[0])
-        terms_raw = [clean(x) for x in raw[1:] if clean(x)]
+        terms_raw = [term for value in raw[1:] if (term := clean(value))]
         if not head or not terms_raw:
             raise ValueError(
                 f'Malformed record on input line {number}: expected headword,terms...'
@@ -241,6 +267,8 @@ def convert(
         else:
             raw_by_head[head] = [terms]
             heads_by_casefold[head.casefold()].append(head)
+
+    del txt  # No longer needed for cross-references or XML validation.
 
     if strict and source_records != EXPECTED_COUNT:
         raise ValueError(
@@ -366,7 +394,7 @@ def convert(
         'internal_duplicates_removed': internal_dups_removed,
         'self_references_removed': self_refs_removed,
         'max_associations_for_one_headword': max_associations,
-        'source_bytes': len(source_bytes),
+        'source_bytes': byte_count,
         'original_data': 'Moby Thesaurus II, Grady Ward',
         'links_enabled': enable_links,
     }
@@ -375,9 +403,7 @@ def convert(
     )
 
     # Parse to prove well-formed XML, even on non-macOS systems.
-    tree = ET.parse(path)
-    namespace = {'d': 'http://www.apple.com/DTDs/DictionaryService-1.0.rng'}
-    count = sum(1 for _ in tree.iterfind('.//d:entry', namespace))
+    count = count_xml_entries(path)
     if count != len(raw_by_head):
         raise ValueError(f'XML entry count {count} != headword count {len(raw_by_head)}')
     print(
